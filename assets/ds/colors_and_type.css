@@ -1,0 +1,268 @@
+/* ============================================================
+   WANTED DESIGN SYSTEM — Colors & Type Foundation
+   Source: Wanted Design System (Community), CC BY 4.0
+   Primary typeface: Pretendard JP (we ship Pretendard OTF — see note)
+   ============================================================ */
+
+/* ---------- Fonts ----------------------------------------- */
+/* NOTE: The Figma uses "Pretendard JP" (adds JP glyphs). We ship the
+   standard Pretendard family, which is metrically identical for
+   Latin + Korean. Swap in Pretendard JP / Wanted Sans if you have them. */
+@font-face { font-family:"Pretendard"; font-weight:100; src:url("fonts/Pretendard-Thin.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Pretendard"; font-weight:200; src:url("fonts/Pretendard-ExtraLight.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Pretendard"; font-weight:300; src:url("fonts/Pretendard-Light.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Pretendard"; font-weight:400; src:url("fonts/Pretendard-Regular.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Pretendard"; font-weight:500; src:url("fonts/Pretendard-Medium.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Pretendard"; font-weight:600; src:url("fonts/Pretendard-SemiBold.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Pretendard"; font-weight:700; src:url("fonts/Pretendard-Bold.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Pretendard"; font-weight:800; src:url("fonts/Pretendard-ExtraBold.otf") format("opentype"); font-display:swap; }
+@font-face { font-family:"Pretendard"; font-weight:900; src:url("fonts/Pretendard-Black.otf") format("opentype"); font-display:swap; }
+
+:root {
+  /* =========================================================
+     ATOMIC PALETTE — raw color scales (color-atomic-*)
+     Steps follow Wanted's 13–22-stop ramps; key brand stops noted.
+     ========================================================= */
+
+  /* Common */
+  --w-common-100: #FFFFFF;
+  --w-common-0:   #000000;
+
+  /* Neutral (grayscale) — the workhorse ramp */
+  --w-neutral-50:  #F7F7F8;
+  --w-neutral-100: #F4F4F5;
+  --w-neutral-150: #EAEBEC;
+  --w-neutral-200: #E1E2E4;
+  --w-neutral-250: #DBDCDF;
+  --w-neutral-300: #C2C4C8;
+  --w-neutral-400: #AEB0B6;
+  --w-neutral-500: #989BA2;
+  --w-neutral-600: #878A93;
+  --w-neutral-700: #70737C;   /* canonical mid-gray, most-used neutral */
+  --w-neutral-750: #5A5C63;
+  --w-neutral-800: #46474C;
+  --w-neutral-850: #37383C;
+  --w-neutral-870: #333438;
+  --w-neutral-880: #2E2F33;
+  --w-neutral-900: #292A2D;
+  --w-neutral-920: #212225;
+  --w-neutral-940: #1B1C1E;
+  --w-neutral-950: #171719;   /* near-black, primary text */
+  --w-neutral-970: #141415;
+  --w-neutral-990: #0F0F10;
+
+  /* Blue — PRIMARY brand action color */
+  --w-blue-50:  #F7FBFF;
+  --w-blue-100: #EAF2FE;
+  --w-blue-200: #C9DEFE;
+  --w-blue-300: #9EC5FF;
+  --w-blue-400: #69A5FF;
+  --w-blue-500: #4F95FF;
+  --w-blue-600: #3385FF;
+  --w-blue-700: #1A75FF;
+  --w-blue-800: #0066FF;   /* ★ Wanted Blue — primary */
+  --w-blue-900: #005EEB;
+  --w-blue-950: #0054D1;
+  --w-blue-1000:#003E9C;
+
+  /* Red — negative / error */
+  --w-red-50:  #FFFAFA;
+  --w-red-100: #FEECEC;
+  --w-red-200: #FED5D5;
+  --w-red-300: #FFB5B5;
+  --w-red-400: #FF8C8C;
+  --w-red-500: #FF6363;
+  --w-red-600: #FF4242;    /* ★ status negative */
+  --w-red-700: #E52222;
+  --w-red-800: #B20C0C;
+
+  /* Green — positive / success */
+  --w-green-50:  #F2FFF6;
+  --w-green-100: #D9FFE6;
+  --w-green-300: #7DF5A5;
+  --w-green-500: #1ED45A;
+  --w-green-600: #00BF40;  /* ★ status positive */
+  --w-green-700: #009632;
+  --w-green-800: #006E25;
+
+  /* Amber / Yellow — cautionary / highlight */
+  --w-amber-50:  #FFFCF7;
+  --w-amber-100: #FEF4E6;
+  --w-amber-300: #FFD49C;
+  --w-amber-500: #FFA938;
+  --w-amber-600: #FF9200;  /* ★ status cautionary */
+  --w-amber-700: #D47800;
+
+  /* Orange — accent */
+  --w-orange-300: #FFC09C;
+  --w-orange-500: #FF7B2E;
+  --w-orange-600: #FF5E00;  /* ★ secondary accent (logo warm end) */
+  --w-orange-700: #F55A00;
+
+  /* Cyan */
+  --w-cyan-500: #28D0ED;
+  --w-cyan-600: #00BDDE;
+  --w-cyan-700: #0098B2;
+
+  /* Sky */
+  --w-sky-500: #3DC2FF;
+  --w-sky-600: #00AEFF;
+  --w-sky-700: #008DCF;
+
+  /* Purple / Violet */
+  --w-purple-300: #C0B0FF;
+  --w-purple-500: #7D5EF7;
+  --w-purple-600: #6541F2;  /* ★ accent violet */
+  --w-purple-700: #5B37ED;
+
+  /* Grape */
+  --w-grape-500: #D478FF;
+  --w-grape-600: #CB59FF;
+
+  /* Pink */
+  --w-pink-500: #FA73E3;
+  --w-pink-600: #F553DA;
+
+  /* Alpha opacity ladder (applied over neutral-950 / common-0) */
+  --w-opacity-5:.05; --w-opacity-8:.08; --w-opacity-12:.12; --w-opacity-16:.16;
+  --w-opacity-22:.22; --w-opacity-28:.28; --w-opacity-35:.35; --w-opacity-43:.43;
+  --w-opacity-52:.52; --w-opacity-61:.61; --w-opacity-74:.74; --w-opacity-88:.88;
+  --w-opacity-97:.97;
+
+  /* =========================================================
+     SEMANTIC TOKENS (light theme) — color-semantic-*
+     Reference these in product UI, NOT the atomic ramps.
+     ========================================================= */
+
+  /* Primary (brand action) */
+  --w-primary-normal: var(--w-blue-800);   /* #0066FF */
+  --w-primary-strong: var(--w-blue-900);   /* hover/pressed darker */
+  --w-primary-heavy:  var(--w-blue-950);
+  --w-primary-light:  var(--w-blue-100);   /* tinted surfaces */
+
+  /* Label (text) — neutral on light, by emphasis */
+  --w-label-normal:      var(--w-neutral-950);          /* #171719 primary text */
+  --w-label-strong:      #000000;
+  --w-label-neutral:     rgba(46,47,51,.88);            /* body */
+  --w-label-alternative: rgba(55,56,60,.61);            /* secondary / captions */
+  --w-label-assistive:   rgba(55,56,60,.28);            /* placeholder */
+  --w-label-disable:     rgba(55,56,60,.16);
+
+  /* Inverse label (text on dark) */
+  --w-inverse-label:        #FFFFFF;
+  --w-inverse-label-strong: #FFFFFF;
+
+  /* Background (surfaces) */
+  --w-bg-normal:       #FFFFFF;
+  --w-bg-elevated:     #FFFFFF;            /* + shadow */
+  --w-bg-alternative:  #F7F7F8;           /* page / sunken */
+
+  /* Interaction (overlay tint applied on hover/press) */
+  --w-interaction-base: 23,23,25;          /* neutral-950 rgb for rgba() overlays */
+  --w-interaction-hover: rgba(23,23,25,.05);
+  --w-interaction-press: rgba(23,23,25,.12);
+
+  /* Line (borders / dividers) */
+  --w-line-normal:      rgba(112,115,124,.22);
+  --w-line-neutral:     rgba(112,115,124,.16);
+  --w-line-alternative: rgba(112,115,124,.08);
+  --w-line-strong:      rgba(112,115,124,.52);
+
+  /* Fill (subtle component surfaces) */
+  --w-fill-normal:      rgba(112,115,124,.08);
+  --w-fill-strong:      rgba(112,115,124,.16);
+  --w-fill-alternative: rgba(112,115,124,.05);
+
+  /* Status */
+  --w-status-positive:  var(--w-green-600);  /* #00BF40 */
+  --w-status-cautionary:var(--w-amber-600);  /* #FF9200 */
+  --w-status-negative:  var(--w-red-600);    /* #FF4242 */
+
+  /* Material (scrims / dimmers) */
+  --w-material-dimmer:  rgba(23,23,25,.52);
+
+  /* =========================================================
+     TYPE — Pretendard JP scale (7 levels / 18 sub-styles)
+     ========================================================= */
+  --w-font-sans: "Pretendard", "Pretendard JP", -apple-system, "Apple SD Gothic Neo", system-ui, sans-serif;
+  --w-font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+
+  --w-weight-regular: 400;
+  --w-weight-medium: 500;
+  --w-weight-semibold: 600;
+  --w-weight-bold: 700;
+
+  /* size / line-height / letter-spacing per style */
+  --w-display1: 700 56px/1.286 "Pretendard";   /* -0.0319em */
+  --w-display2: 700 40px/1.3   "Pretendard";   /* -0.0282em */
+  --w-display3: 700 36px/1.334 "Pretendard";   /* -0.027em  */
+  --w-title1:   700 32px/1.375 "Pretendard";   /* -0.0253em */
+  --w-title2:   700 28px/1.358 "Pretendard";   /* -0.0236em */
+  --w-title3:   700 24px/1.334 "Pretendard";   /* -0.023em  */
+  --w-heading1: 600 22px/1.364 "Pretendard";   /* -0.0194em */
+  --w-heading2: 600 20px/1.4   "Pretendard";   /* -0.012em  */
+  --w-headline1:600 18px/1.445 "Pretendard";   /* -0.002em  */
+  --w-headline2:600 17px/1.412 "Pretendard";   /* 0em       */
+  --w-body1:    400 16px/1.5   "Pretendard";   /* 0.0057em  */
+  --w-body1-reading: 400 16px/1.625 "Pretendard";
+  --w-body2:    400 15px/1.467 "Pretendard";   /* 0.0096em  */
+  --w-label1:   500 14px/1.429 "Pretendard";   /* 0.0145em  */
+  --w-label2:   500 13px/1.385 "Pretendard";   /* 0.0194em  */
+  --w-caption1: 500 12px/1.334 "Pretendard";   /* 0.0252em  */
+  --w-caption2: 500 11px/1.273 "Pretendard";   /* 0.0311em  */
+
+  /* =========================================================
+     RADIUS — used widely; components are notably soft.
+     ========================================================= */
+  --w-radius-2: 2px;
+  --w-radius-4: 4px;
+  --w-radius-6: 6px;
+  --w-radius-8: 8px;     /* buttons, inputs (S/M) */
+  --w-radius-10: 10px;
+  --w-radius-12: 12px;   /* buttons (L/XL), chips */
+  --w-radius-16: 16px;   /* cards */
+  --w-radius-20: 20px;
+  --w-radius-24: 24px;   /* large cards / sheets */
+  --w-radius-32: 32px;   /* hero panels */
+  --w-radius-full: 999px;/* pills, avatars */
+
+  /* =========================================================
+     SPACING — 4px base grid
+     ========================================================= */
+  --w-space-2: 2px;  --w-space-4: 4px;  --w-space-6: 6px;  --w-space-8: 8px;
+  --w-space-10: 10px; --w-space-12: 12px; --w-space-16: 16px; --w-space-20: 20px;
+  --w-space-24: 24px; --w-space-32: 32px; --w-space-40: 40px; --w-space-48: 48px;
+  --w-space-64: 64px; --w-space-80: 80px; --w-space-96: 96px; --w-space-128: 128px;
+
+  /* =========================================================
+     ELEVATION — soft, low-spread neutral shadows
+     ========================================================= */
+  --w-shadow-1: 0 1px 2px rgba(23,23,23,.06), 0 1px 3px rgba(23,23,23,.07);
+  --w-shadow-2: 0 2px 8px rgba(0,0,0,.08);
+  --w-shadow-3: 0 4px 16px rgba(0,0,0,.08), 0 1px 4px rgba(23,23,23,.06);
+  --w-shadow-4: 0 8px 28px rgba(0,0,0,.12), 0 2px 8px rgba(23,23,23,.07);
+
+  /* Brand gradient (symbol mark): blue → violet → magenta → orange */
+  --w-brand-gradient: linear-gradient(115deg,#0066FF 0%,#6541F2 38%,#F553DA 60%,#FF5E00 100%);
+}
+
+/* ============================================================
+   SEMANTIC TYPE CLASSES — apply directly in markup
+   ============================================================ */
+.w-display-1 { font:var(--w-display1); letter-spacing:-0.0319em; }
+.w-display-2 { font:var(--w-display2); letter-spacing:-0.0282em; }
+.w-display-3 { font:var(--w-display3); letter-spacing:-0.027em; }
+.w-title-1   { font:var(--w-title1);   letter-spacing:-0.0253em; }
+.w-title-2   { font:var(--w-title2);   letter-spacing:-0.0236em; }
+.w-title-3   { font:var(--w-title3);   letter-spacing:-0.023em; }
+.w-heading-1 { font:var(--w-heading1); letter-spacing:-0.0194em; }
+.w-heading-2 { font:var(--w-heading2); letter-spacing:-0.012em; }
+.w-headline-1{ font:var(--w-headline1);letter-spacing:-0.002em; }
+.w-headline-2{ font:var(--w-headline2);letter-spacing:0; }
+.w-body-1    { font:var(--w-body1);    letter-spacing:0.0057em; }
+.w-body-1-reading { font:var(--w-body1-reading); letter-spacing:0.0057em; }
+.w-body-2    { font:var(--w-body2);    letter-spacing:0.0096em; }
+.w-label-1   { font:var(--w-label1);   letter-spacing:0.0145em; }
+.w-label-2   { font:var(--w-label2);   letter-spacing:0.0194em; }
+.w-caption-1 { font:var(--w-caption1); letter-spacing:0.0252em; }
+.w-caption-2 { font:var(--w-caption2); letter-spacing:0.0311em; }
